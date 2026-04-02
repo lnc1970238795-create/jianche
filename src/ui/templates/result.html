@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>检测结果</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .image-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .image-box {
+            text-align: center;
+            margin: 20px;
+        }
+        img {
+            max-width: 400px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .trend-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .trend-image {
+            max-width: 600px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .repair-plan {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        h2 {
+            color: #555;
+        }
+        pre {
+            white-space: pre-wrap;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 30px;
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>裂缝检测结果</h1>
+        
+        <div class="image-container">
+            <div class="image-box">
+                <h3>原始图像</h3>
+                <img src="{{ original_image }}" alt="原始图像">
+            </div>
+            <div class="image-box">
+                <h3>检测结果</h3>
+                <img src="{{ result_image }}" alt="检测结果">
+            </div>
+        </div>
+        
+        <div class="trend-container">
+            <h3>裂缝趋势分析</h3>
+            <img src="{{ trend_image }}" alt="裂缝趋势图" class="trend-image">
+        </div>
+        
+        <div class="repair-plan">
+            <h2>修复方案</h2>
+            <pre>{{ repair_plan }}</pre>
+        </div>
+        
+        <a href="/" class="back-link">返回上传页面</a>
+    </div>
+</body>
+</html>
